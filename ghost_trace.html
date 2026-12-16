@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>OTT探索プロトタイプ（試作：輪郭なぞり）</title>
+<title>OTT探索プロトタイプ（試作：指でなぞる）</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MIRUBA">
 <meta name="theme-color" content="#141414"><link rel="apple-touch-icon" href="miruba-icon.png"><link rel="manifest" href="manifest-ghost.webmanifest">
@@ -36,12 +36,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* 試作(12/16)：輪郭を光がなぞる。なぞっている間はうっすら光る。大きさ・位置は変えない */
+/* 試作(12/16)：指で輪郭をなぞる。自動の動きはなし */
 .ic.mi.m-composite.fire{animation:none}
-.ic.mi.m-composite.fire .gh,.ic.mi.m-composite.fire .mg{animation:none}
-.mi .tr{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
-.ic.mi.m-composite.fire svg{animation:tglow 1.7s ease-in-out;animation-iteration-count:1!important}
-@keyframes tglow{0%,100%{filter:none}12%,88%{filter:drop-shadow(0 0 2.5px rgba(255,255,255,.75))}}
+.ic.mi.m-composite.fire .gh,.ic.mi.m-composite.fire .mg,.ic.mi.m-composite.fire svg{animation:none}
+.tab[data-tab="search"]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mi .tr{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 1000;pointer-events:none;transition:opacity .5s}
+.mi svg{transition:filter .25s}
+.mi.tracing svg{filter:drop-shadow(0 0 2.5px rgba(255,255,255,.8))}
+.mi.fade .tr{opacity:0}
 </style>
 </head>
 <body>
@@ -373,7 +375,7 @@ const W = [[0,1,5,2,4,3],[1,2,0,3,5,4],[2,3,1,4,0,5],[3,4,2,5,1,0],[4,5,3,0,2,1]
 const pnum = id => {const m=String(id).match(/(\d+)/);return m?parseInt(m[1],10):1};
 const VOFF = 0; /* URLごとに順番表の開始行をずらす（ghost=0／ufo=2／manzai=4） */
 const wrow = id => (Math.max(1,pnum(id))-1+VOFF)%6;
-const condAt = n => CONDS[3]; /* 試作：全試行パターン4 */
+const condAt = n => Object.assign({},CONDS[3],{motion:false,label:'パターン4 検索＋メタファ（試作：指でなぞる・自動の動きなし）'}); /* 試作：全試行パターン4 */
 
 /* ---------- 設定・保存 ---------- */
 const DEF = {scene:'平日の夜。夕食とお風呂を済ませて、寝るまで1時間ほど空いています。今から1人で観る作品を1つ選んでください。',pid:'T01',dur:300,first:1.5,idle:1.5,max:12,every:5,gap:3,labels:false,home:'shot'};
@@ -561,21 +563,60 @@ function toggleMl(id){
 function modal(html){$('#modBox').innerHTML=html;$('#mod').classList.add('on')}
 const closeModal=()=>$('#mod').classList.remove('on');
 
-/* ---------- 動きのトリガー ---------- */
-function trace(a){
- if(!a.animate) return;
- a.querySelectorAll('.tr').forEach(p=>{
-  const L=p.getTotalLength(), seg=Math.max(4,L*.28);
-  p.style.strokeDasharray=seg+' '+(L+seg);
-  p.animate([{strokeDashoffset:seg,opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.92},{strokeDashoffset:-L,opacity:0}],{duration:1700,easing:'ease-in-out'});
- });
-}
 
+/* 試作：指で輪郭をなぞる */
+const FG={st:null,block:false,N:90};
+function fgPrep(a){
+ if(a.__fg) return a.__fg;
+ const paths=[...a.querySelectorAll('.tr')].map(p=>{const L=p.getTotalLength(),pts=[];for(let i=0;i<=FG.N;i++){const q=p.getPointAtLength(L*i/FG.N);pts.push([q.x,q.y])}return {p,L,pts,lit:new Array(FG.N).fill(false)}});
+ return a.__fg=paths;
+}
+function fgDraw(paths){
+ paths.forEach(o=>{const seg=o.L/FG.N;const d=[];let on=false,run=0;
+  if(o.lit[0]===false)d.push(0);
+  for(let i=0;i<FG.N;i++){const v=o.lit[i];if(i>0&&v!==o.lit[i-1]){d.push(+(run*seg).toFixed(3));run=0}run++}
+  d.push(+(run*seg).toFixed(3)); if(d.length%2)d.push(0); d.push(o.L);
+  o.p.style.strokeDasharray=d.join(' ');});
+}
+function fgPoint(btn,e){ /* ボタン全体を、アイコンの 24×24 の座標に引き伸ばして対応させる */
+ const r=btn.getBoundingClientRect(), k=24/Math.min(r.height,r.width);
+ return [12+(e.clientX-(r.left+r.width/2))*k, 12+(e.clientY-(r.top+r.height/2))*k];
+}
+function fgMove(btn,e){
+ const a=$('#sic'); if(!a) return; const paths=fgPrep(a), [x,y]=fgPoint(btn,e);
+ paths.forEach(o=>{for(let i=0;i<FG.N;i++){const [px,py]=o.pts[i],[qx,qy]=o.pts[i+1];const mx=(px+qx)/2,my=(py+qy)/2;if(Math.hypot(mx-x,my-y)<2.6)o.lit[i]=true}});
+ fgDraw(paths);
+}
+function fgCoverage(a){const ps=fgPrep(a);let n=0,m=0;ps.forEach(o=>{o.lit.forEach(v=>{m++;if(v)n++})});return Math.round(n/m*100)}
+function fgReset(a){const ps=fgPrep(a);ps.forEach(o=>o.lit.fill(false));fgDraw(ps)}
+document.addEventListener('pointerdown',e=>{
+ const btn=e.target.closest&&e.target.closest('.tab[data-tab="search"]'); const a=$('#sic');
+ if(!btn||!a||!a.classList.contains('m-composite')||!T||!T.started||T.done) return;
+ clearTimeout(FG.fadeT); a.classList.remove('fade'); fgReset(a);
+ FG.st={btn,x:e.clientX,y:e.clientY,t:now(),moved:false};
+ try{btn.setPointerCapture(e.pointerId)}catch(_){}
+},true);
+document.addEventListener('pointermove',e=>{
+ const st=FG.st; if(!st) return; const a=$('#sic'); if(!a) return;
+ if(!st.moved&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){st.moved=true;a.classList.add('tracing');log('trace_start','')}
+ if(st.moved){fgMove(st.btn,e);e.preventDefault()}
+},{capture:true,passive:false});
+function fgEnd(){
+ const st=FG.st; FG.st=null; if(!st||!st.moved) return; const a=$('#sic'); if(!a) return;
+ a.classList.remove('tracing'); FG.block=true; setTimeout(()=>FG.block=false,400);
+ log('trace_end',`${((now()-st.t)/1000).toFixed(2)}s/${fgCoverage(a)}%`);
+ a.classList.add('fade'); FG.fadeT=setTimeout(()=>{fgReset(a);a.classList.remove('fade')},600);
+}
+document.addEventListener('pointerup',fgEnd,true);
+document.addEventListener('pointercancel',fgEnd,true);
+window.addEventListener('click',e=>{if(FG.block&&e.target.closest&&e.target.closest('.tab[data-tab="search"]')){FG.block=false;e.stopImmediatePropagation();e.preventDefault()}},true);
+
+/* ---------- 動きのトリガー ---------- */
 function fire(why){
  if(!T||T.done||T.pressed||T.trig.length>=S.max) return;
  T.trig.push(tt()); T.armed=false; T.lastAct=now(); T.lastFire=now();
  if(T.cond.motion){
-  const a=$('#sic'); if(a){a.classList.remove('fire');void a.offsetWidth;a.classList.add('fire');trace(a)}
+  const a=$('#sic'); if(a){a.classList.remove('fire');void a.offsetWidth;a.classList.add('fire')}
   log('motion_fire',`${T.trig.length}/${why}`);
  } else log('trigger_virtual',`${T.trig.length}/${why}`);
 }
@@ -626,7 +667,7 @@ function goFull(){keepAwake();try{const d=document.documentElement,f=d.requestFu
 const NOTION_DS='4380909e-c897-8101-88bb-000b15ddf5ac';
 const PAT={S0:'1 検索・動かない',S1:'2 検索・動く',C0:'3 複合・動かない',C1:'4 複合・動く',M0:'5 メタファ・動かない',M1:'6 メタファ・動く',none:'練習'};
 const MV={ghost:'お化け',ufo:'UFO',manzai:'漫才'};
-const EVJ={trial_start:'開始',scroll_home:'ホームをスクロール',row_scroll:'列を横に送る',detail_open:'詳細を開く',detail_close:'詳細を閉じる',detail_tab:'詳細のタブ切替',detail_tile_tap:'おすすめ作品を押す',episode_tap:'エピソードを押す',trailer_tap:'予告編を押す',tab:'タブを押す',search_press_first:'検索を押す（初回）',genre_tap:'ジャンルを押す',genre_back:'ジャンルから戻る',search_query:'検索語を入力',chip:'チップを押す',home_category_tap:'ホームのカテゴリを押す',category_close:'カテゴリを閉じる',home_shot_tap:'ホームの作品を押す',mylist_add:'マイリストに追加',mylist_remove:'マイリストから削除',mypage_tap:'マイページを押す',motion_fire:'★アイコンが動く',trigger_virtual:'（動かない条件の合図のタイミング）',pick_try:'作品を選ぶ',pick_cancel:'選ぶのをやめる',trial_end:'終了',xp_menu:'実験者メニュー',xp_continue:'再開'};
+const EVJ={trial_start:'開始',scroll_home:'ホームをスクロール',row_scroll:'列を横に送る',detail_open:'詳細を開く',detail_close:'詳細を閉じる',detail_tab:'詳細のタブ切替',detail_tile_tap:'おすすめ作品を押す',episode_tap:'エピソードを押す',trailer_tap:'予告編を押す',tab:'タブを押す',search_press_first:'検索を押す（初回）',genre_tap:'ジャンルを押す',genre_back:'ジャンルから戻る',search_query:'検索語を入力',chip:'チップを押す',home_category_tap:'ホームのカテゴリを押す',category_close:'カテゴリを閉じる',home_shot_tap:'ホームの作品を押す',mylist_add:'マイリストに追加',mylist_remove:'マイリストから削除',mypage_tap:'マイページを押す',motion_fire:'★アイコンが動く',trace_start:'★指でなぞり始める',trace_end:'★なぞり終わる（秒/なぞった割合）',trigger_virtual:'（動かない条件の合図のタイミング）',pick_try:'作品を選ぶ',pick_cancel:'選ぶのをやめる',trial_end:'終了',xp_menu:'実験者メニュー',xp_continue:'再開'};
 const fmtT=ms=>{const s=ms/1000;return `${Math.floor(s/60)}:${(s%60).toFixed(1).padStart(4,'0')}`};
 const evLine=e=>{const [t,k,v0]=String(e).split('|'),v=(v0||'').replace(/^[a-z]*[0-9_]+\//,'');return `${fmtT(+t)}　${EVJ[k]||k}${v?'：'+v:''}`};
 function notionPage(r){
@@ -807,7 +848,7 @@ function renderXP(){
   <label class="f">メタファアイコンのSVG<textarea id="svgM" placeholder="&lt;svg viewBox=&quot;0 0 24 24&quot; …&gt;…&lt;/svg&gt;">${esc(ICON.metaphor)}</textarea></label>
   <label class="f">またはSVGファイルを読み込む<select id="fileTo"><option value="composite">複合に読み込む</option><option value="metaphor">メタファに読み込む</option></select><input type="file" id="svgFile" accept=".svg,image/svg+xml"></label>
   <button class="xb pri" id="saveIc">アイコンを保存</button>
-  <p class="note">線の色は stroke="currentColor" にすると、ほかのタブと同じ色で表示されます。メタファアイコンは検索画面の「${(G.find(g=>g.id===MGENRE)||{}).name}」ジャンルにも使われます。動きはアイコンごとに違います（検索＝見回す／試作＝全試行パターン4（検索＋お化け）。輪郭を光がなぞる／複合＝その両方、どれも約1秒）。</p></div>
+  <p class="note">線の色は stroke="currentColor" にすると、ほかのタブと同じ色で表示されます。メタファアイコンは検索画面の「${(G.find(g=>g.id===MGENRE)||{}).name}」ジャンルにも使われます。動きはアイコンごとに違います（検索＝見回す／試作＝全試行パターン4（検索＋お化け）。自動では動かず、指で輪郭をなぞると光る／複合＝その両方、どれも約1秒）。</p></div>
  <div class="card"><h3>トリガーと時間</h3>
   <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1.5秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（少し大きくなってうっすら光る＋アイコン固有の動き×2）。</p>
   <label class="chk"><input type="checkbox" id="lbl" ${S.labels?'checked':''}>検索以外のタブに文字ラベルを出す</label>
