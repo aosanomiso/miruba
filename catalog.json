@@ -1,0 +1,1980 @@
+[
+{
+"title": "ハニートラップ",
+"genre": "コメディ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:1",
+"trend",
+"new"
+],
+"id": "com01",
+"image": "com01.jpg"
+},
+{
+"title": "フールナイト",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:2",
+"trend"
+],
+"id": "ani01",
+"image": "ani01.jpg"
+},
+{
+"title": "南田南弁護士は天才肌",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:3",
+"trend"
+],
+"id": "dra01",
+"image": "dra01.jpg"
+},
+{
+"title": "LOST10",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:4",
+"trend"
+],
+"id": "mys01",
+"image": "mys01.jpg"
+},
+{
+"title": "ピクチャログ〜ESCAPE from 大喜利 LABYRINTH〜",
+"genre": "コメディ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:5",
+"trend"
+],
+"id": "com02",
+"image": "com02.jpg"
+},
+{
+"title": "薬屋のひとりごと シーズン3",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:6",
+"trend"
+],
+"id": "ani02",
+"image": "ani02.jpg"
+},
+{
+"title": "VIVANT",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2023,
+"tags": [
+"topS:7",
+"trend"
+],
+"id": "dra02",
+"image": "dra02.jpg"
+},
+{
+"title": "プルンギル -青の道-",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:8",
+"trend"
+],
+"id": "mys02",
+"image": "mys02.jpg"
+},
+{
+"title": "ホタルの嫁入り",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2025,
+"tags": [
+"topS:9",
+"trend"
+],
+"id": "ani03",
+"image": "ani03.jpg"
+},
+{
+"title": "トークサバイバー！DEAD or LAUGH",
+"genre": "コメディ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"topS:10",
+"trend"
+],
+"id": "com03",
+"image": "com03.jpg"
+},
+{
+"title": "私はあなたを知らない、",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2026,
+"tags": [
+"topM:1",
+"trend"
+],
+"id": "mys03",
+"image": "mys03.jpg"
+},
+{
+"title": "僕の狂ったフェミ彼女",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2026,
+"tags": [
+"topM:2",
+"trend",
+"new"
+],
+"id": "rom01",
+"image": "rom01.jpg"
+},
+{
+"title": "犯罪都市 NO WAY OUT",
+"genre": "アクション",
+"kind": "映画",
+"year": 2023,
+"tags": [
+"topM:3",
+"trend"
+],
+"id": "act01",
+"image": "act01.jpg"
+},
+{
+"title": "#真相をお話しします",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"topM:4",
+"trend",
+"new"
+],
+"id": "mys04",
+"image": "mys04.jpg"
+},
+{
+"title": "ブラックライト",
+"genre": "アクション",
+"kind": "映画",
+"year": 2022,
+"tags": [
+"topM:5",
+"trend"
+],
+"id": "act02",
+"image": "act02.jpg"
+},
+{
+"title": "余命一年、男をかう",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2026,
+"tags": [
+"topM:6",
+"trend"
+],
+"id": "rom02",
+"image": "rom02.jpg"
+},
+{
+"title": "狎鴎亭スターダム",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2022,
+"tags": [
+"topM:7",
+"trend"
+],
+"id": "com04",
+"image": "com04.jpg"
+},
+{
+"title": "盤上の向日葵",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"topM:8",
+"trend"
+],
+"id": "mys05",
+"image": "mys05.jpg"
+},
+{
+"title": "スマホを落としただけなのに ～最終章～ ファイナル ハッキング ゲーム",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2024,
+"tags": [
+"topM:9",
+"trend"
+],
+"id": "mys06",
+"image": "mys06.jpg"
+},
+{
+"title": "BADBOYS -THE MOVIE-",
+"genre": "アクション",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"topM:10",
+"trend"
+],
+"id": "act03",
+"image": "act03.jpg"
+},
+{
+"title": "トリニティ",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "dra03",
+"image": "dra03.jpg"
+},
+{
+"title": "ギフト",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "dra04",
+"image": "dra04.jpg"
+},
+{
+"title": "タンタラの詩",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "dra05",
+"image": "dra05.jpg"
+},
+{
+"title": "サンシャイン・ガールズ",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "dra06",
+"image": "dra06.jpg"
+},
+{
+"title": "国民クイズ",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "dra07",
+"image": "dra07.jpg"
+},
+{
+"title": "高慢と偏見",
+"genre": "ロマンス",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "rom03",
+"image": "rom03.jpg"
+},
+{
+"title": "エミリー、パリへ行く シーズン6",
+"genre": "ロマンス",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "rom04",
+"image": "rom04.jpg"
+},
+{
+"title": "ジョンベネ殺人事件",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "mys07",
+"image": "mys07.jpg"
+},
+{
+"title": "ショウタイムセブン",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"new"
+],
+"id": "mys08",
+"image": "mys08.jpg"
+},
+{
+"title": "ハニーレモンソーダ",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2021,
+"tags": [
+"new"
+],
+"id": "rom05",
+"image": "rom05.jpg"
+},
+{
+"title": "フロントライン",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"new"
+],
+"id": "dra08",
+"image": "dra08.jpg"
+},
+{
+"title": "Dear Stranger／ディア・ストレンジャー",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"new"
+],
+"id": "dra09",
+"image": "dra09.jpg"
+},
+{
+"title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "dra10",
+"image": "dra10.jpg"
+},
+{
+"title": "フライト・リスク",
+"genre": "アクション",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"new"
+],
+"id": "act04",
+"image": "act04.jpg"
+},
+{
+"title": "カンダハル 突破せよ",
+"genre": "アクション",
+"kind": "映画",
+"year": 2023,
+"tags": [
+"new"
+],
+"id": "act05",
+"image": "act05.jpg"
+},
+{
+"title": "映画「ふしぎ駄菓子屋 銭天堂」",
+"genre": "キッズ",
+"kind": "映画",
+"year": 2024,
+"tags": [
+"new"
+],
+"id": "kid01",
+"image": "kid01.jpg"
+},
+{
+"title": "波の鼓動",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "ani04",
+"image": "ani04.jpg"
+},
+{
+"title": "ドルフィンズ: イルカたちの神秘の世界",
+"genre": "ドキュメンタリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "doc01",
+"image": "doc01.jpg"
+},
+{
+"title": "MILESixTONES",
+"genre": "ドキュメンタリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"new"
+],
+"id": "doc02",
+"image": "doc02.jpg"
+},
+{
+"title": "呪術廻戦 死滅回游 前編",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "ani05",
+"image": "ani05.jpg"
+},
+{
+"title": "葬送のフリーレン シーズン2",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "ani06",
+"image": "ani06.jpg"
+},
+{
+"title": "サイバーパンク: エッジランナーズ2",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "ani07",
+"image": "ani07.jpg"
+},
+{
+"title": "スティール・ボール・ラン ジョジョの奇妙な冒険",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "ani08",
+"image": "ani08.jpg"
+},
+{
+"title": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "ani09",
+"image": "ani09.jpg"
+},
+{
+"title": "ひゃくえむ。",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "ani10",
+"image": "ani10.jpg"
+},
+{
+"title": "九条の大罪",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "mys09",
+"image": "mys09.jpg"
+},
+{
+"title": "再会〜Silent Truth〜",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "mys10",
+"image": "mys10.jpg"
+},
+{
+"title": "教場 Reunion",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "mys11",
+"image": "mys11.jpg"
+},
+{
+"title": "10DANCE",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "rom06",
+"image": "rom06.jpg"
+},
+{
+"title": "ブリジャートン家 シーズン4",
+"genre": "ロマンス",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "rom07",
+"image": "rom07.jpg"
+},
+{
+"title": "ラヴ上等",
+"genre": "ロマンス",
+"kind": "シリーズ",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "rom08",
+"image": "rom08.jpg"
+},
+{
+"title": "イクサガミ",
+"genre": "歴史",
+"kind": "シリーズ",
+"year": 2025,
+"tags": [
+"trend",
+"acclaim"
+],
+"id": "his01",
+"image": "his01.jpg"
+},
+{
+"title": "ONE PIECE シーズン2",
+"genre": "ファンタジー",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "fan01",
+"image": "fan01.jpg"
+},
+{
+"title": "ストレンジャー・シングス 未知の世界 5",
+"genre": "SF",
+"kind": "シリーズ",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "sf01",
+"image": "sf01.jpg"
+},
+{
+"title": "大洪水",
+"genre": "SF",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "sf02",
+"image": "sf02.jpg"
+},
+{
+"title": "Tシャツが乾くまで",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [
+"trend"
+],
+"id": "dra11",
+"image": "dra11.jpg"
+},
+{
+"title": "国宝",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend",
+"acclaim"
+],
+"id": "dra12",
+"image": "dra12.jpg"
+},
+{
+"title": "ズートピア2",
+"genre": "キッズ",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "kid02",
+"image": "kid02.jpg"
+},
+{
+"title": "近畿地方のある場所について",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "hor01",
+"image": "hor01.jpg"
+},
+{
+"title": "8番出口",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2025,
+"tags": [
+"trend"
+],
+"id": "hor02",
+"image": "hor02.jpg"
+},
+{
+"title": "皇帝ペンギン",
+"genre": "ドキュメンタリー",
+"kind": "映画",
+"year": 2005,
+"tags": [],
+"id": "doc03",
+"image": "doc03.jpg"
+},
+{
+"title": "アース",
+"genre": "ドキュメンタリー",
+"kind": "映画",
+"year": 2007,
+"tags": [],
+"id": "doc04",
+"image": "doc04.jpg"
+},
+{
+"title": "ディープ・ブルー",
+"genre": "ドキュメンタリー",
+"kind": "映画",
+"year": 2003,
+"tags": [],
+"id": "doc05",
+"image": "doc05.jpg"
+},
+{
+"title": "マイケル・ジャクソン THIS IS IT",
+"genre": "ドキュメンタリー",
+"kind": "映画",
+"year": 2009,
+"tags": [],
+"id": "doc06",
+"image": "doc06.jpg"
+},
+{
+"title": "スーパーサイズ・ミー",
+"genre": "ドキュメンタリー",
+"kind": "映画",
+"year": 2004,
+"tags": [],
+"id": "doc07",
+"image": "doc07.jpg"
+},
+{
+"title": "プラネットアース",
+"genre": "ドキュメンタリー",
+"kind": "シリーズ",
+"year": 2006,
+"tags": [],
+"id": "doc08",
+"image": "doc08.jpg"
+},
+{
+"title": "ザ・ラストダンス",
+"genre": "ドキュメンタリー",
+"kind": "シリーズ",
+"year": 2020,
+"tags": [],
+"id": "doc09",
+"image": "doc09.jpg"
+},
+{
+"title": "アワ・プラネット",
+"genre": "ドキュメンタリー",
+"kind": "シリーズ",
+"year": 2019,
+"tags": [],
+"id": "doc10",
+"image": "doc10.jpg"
+},
+{
+"title": "監視資本主義: デジタル社会がもたらす光と影",
+"genre": "ドキュメンタリー",
+"kind": "映画",
+"year": 2020,
+"tags": [],
+"id": "doc11",
+"image": "doc11.jpg"
+},
+{
+"title": "ミッション：インポッシブル",
+"genre": "アクション",
+"kind": "映画",
+"year": 1996,
+"tags": [],
+"id": "act06",
+"image": "act06.jpg"
+},
+{
+"title": "ダイ・ハード",
+"genre": "アクション",
+"kind": "映画",
+"year": 1988,
+"tags": [],
+"id": "act07",
+"image": "act07.jpg"
+},
+{
+"title": "トップガン マーヴェリック",
+"genre": "アクション",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "act08",
+"image": "act08.jpg"
+},
+{
+"title": "ワイルド・スピード",
+"genre": "アクション",
+"kind": "映画",
+"year": 2001,
+"tags": [],
+"id": "act09",
+"image": "act09.jpg"
+},
+{
+"title": "ジョン・ウィック",
+"genre": "アクション",
+"kind": "映画",
+"year": 2014,
+"tags": [],
+"id": "act10",
+"image": "act10.jpg"
+},
+{
+"title": "マッドマックス 怒りのデス・ロード",
+"genre": "アクション",
+"kind": "映画",
+"year": 2015,
+"tags": [
+"acclaim"
+],
+"id": "act11",
+"image": "act11.jpg"
+},
+{
+"title": "レッド・ノーティス",
+"genre": "アクション",
+"kind": "映画",
+"year": 2021,
+"tags": [],
+"id": "act12",
+"image": "act12.jpg"
+},
+{
+"title": "HiGH&LOW THE WORST X",
+"genre": "アクション",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "act13",
+"image": "act13.jpg"
+},
+{
+"title": "ミッション：インポッシブル／ファイナル・レコニング",
+"genre": "アクション",
+"kind": "映画",
+"year": 2025,
+"tags": [],
+"id": "act14",
+"image": "act14.jpg"
+},
+{
+"title": "ハリー・ポッターと賢者の石",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2001,
+"tags": [],
+"id": "fan02",
+"image": "fan02.jpg"
+},
+{
+"title": "ロード・オブ・ザ・リング",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2001,
+"tags": [
+"acclaim"
+],
+"id": "fan03",
+"image": "fan03.jpg"
+},
+{
+"title": "パイレーツ・オブ・カリビアン／呪われた海賊たち",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2003,
+"tags": [],
+"id": "fan04",
+"image": "fan04.jpg"
+},
+{
+"title": "ナルニア国物語／第1章：ライオンと魔女",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2005,
+"tags": [],
+"id": "fan05",
+"image": "fan05.jpg"
+},
+{
+"title": "アラジン",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "fan06",
+"image": "fan06.jpg"
+},
+{
+"title": "チャーリーとチョコレート工場",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2005,
+"tags": [],
+"id": "fan07",
+"image": "fan07.jpg"
+},
+{
+"title": "モンスターハンター",
+"genre": "ファンタジー",
+"kind": "映画",
+"year": 2020,
+"tags": [],
+"id": "fan08",
+"image": "fan08.jpg"
+},
+{
+"title": "ウェンズデー",
+"genre": "ファンタジー",
+"kind": "シリーズ",
+"year": 2022,
+"tags": [],
+"id": "fan09",
+"image": "fan09.jpg"
+},
+{
+"title": "ウィッチャー",
+"genre": "ファンタジー",
+"kind": "シリーズ",
+"year": 2019,
+"tags": [],
+"id": "fan10",
+"image": "fan10.jpg"
+},
+{
+"title": "ONE PIECE",
+"genre": "ファンタジー",
+"kind": "シリーズ",
+"year": 2023,
+"tags": [],
+"id": "fan11",
+"image": "fan11.jpg"
+},
+{
+"title": "となりのトトロ",
+"genre": "アニメ",
+"kind": "映画",
+"year": 1988,
+"tags": [],
+"id": "ani11",
+"image": "ani11.jpg"
+},
+{
+"title": "千と千尋の神隠し",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2001,
+"tags": [
+"acclaim"
+],
+"id": "ani12",
+"image": "ani12.jpg"
+},
+{
+"title": "君の名は。",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2016,
+"tags": [
+"acclaim"
+],
+"id": "ani13",
+"image": "ani13.jpg"
+},
+{
+"title": "トイ・ストーリー",
+"genre": "アニメ",
+"kind": "映画",
+"year": 1995,
+"tags": [],
+"id": "ani14",
+"image": "ani14.jpg"
+},
+{
+"title": "アナと雪の女王",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2013,
+"tags": [],
+"id": "ani15",
+"image": "ani15.jpg"
+},
+{
+"title": "すずめの戸締まり",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "ani16",
+"image": "ani16.jpg"
+},
+{
+"title": "THE FIRST SLAM DUNK",
+"genre": "アニメ",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "ani17",
+"image": "ani17.jpg"
+},
+{
+"title": "鬼滅の刃",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2019,
+"tags": [],
+"id": "ani18",
+"image": "ani18.jpg"
+},
+{
+"title": "ONE PIECE（アニメ）",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 1999,
+"tags": [],
+"id": "ani19",
+"image": "ani19.jpg"
+},
+{
+"title": "SPY×FAMILY",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2022,
+"tags": [],
+"id": "ani20",
+"image": "ani20.jpg"
+},
+{
+"title": "進撃の巨人",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2013,
+"tags": [],
+"id": "ani21",
+"image": "ani21.jpg"
+},
+{
+"title": "チェンソーマン",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2022,
+"tags": [],
+"id": "ani22",
+"image": "ani22.jpg"
+},
+{
+"title": "【推しの子】",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2023,
+"tags": [],
+"id": "ani23",
+"image": "ani23.jpg"
+},
+{
+"title": "ダンダダン",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2024,
+"tags": [],
+"id": "ani24",
+"image": "ani24.jpg"
+},
+{
+"title": "SAKAMOTO DAYS",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2025,
+"tags": [],
+"id": "ani25",
+"image": "ani25.jpg"
+},
+{
+"title": "転生したらスライムだった件",
+"genre": "アニメ",
+"kind": "シリーズ",
+"year": 2018,
+"tags": [],
+"id": "ani26",
+"image": "ani26.jpg"
+},
+{
+"title": "七人の侍",
+"genre": "歴史",
+"kind": "映画",
+"year": 1954,
+"tags": [
+"acclaim"
+],
+"id": "his02",
+"image": "his02.jpg"
+},
+{
+"title": "ラストサムライ",
+"genre": "歴史",
+"kind": "映画",
+"year": 2003,
+"tags": [],
+"id": "his03",
+"image": "his03.jpg"
+},
+{
+"title": "グラディエーター",
+"genre": "歴史",
+"kind": "映画",
+"year": 2000,
+"tags": [],
+"id": "his04",
+"image": "his04.jpg"
+},
+{
+"title": "英国王のスピーチ",
+"genre": "歴史",
+"kind": "映画",
+"year": 2010,
+"tags": [
+"acclaim"
+],
+"id": "his05",
+"image": "his05.jpg"
+},
+{
+"title": "るろうに剣心",
+"genre": "歴史",
+"kind": "映画",
+"year": 2012,
+"tags": [],
+"id": "his06",
+"image": "his06.jpg"
+},
+{
+"title": "シンドラーのリスト",
+"genre": "歴史",
+"kind": "映画",
+"year": 1993,
+"tags": [
+"acclaim"
+],
+"id": "his07",
+"image": "his07.jpg"
+},
+{
+"title": "キングダム",
+"genre": "歴史",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "his08",
+"image": "his08.jpg"
+},
+{
+"title": "ゴールデンカムイ",
+"genre": "歴史",
+"kind": "映画",
+"year": 2024,
+"tags": [],
+"id": "his09",
+"image": "his09.jpg"
+},
+{
+"title": "オッペンハイマー",
+"genre": "歴史",
+"kind": "映画",
+"year": 2023,
+"tags": [
+"acclaim"
+],
+"id": "his10",
+"image": "his10.jpg"
+},
+{
+"title": "1917 命をかけた伝令",
+"genre": "歴史",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "his11",
+"image": "his11.jpg"
+},
+{
+"title": "ザ・クラウン",
+"genre": "歴史",
+"kind": "シリーズ",
+"year": 2016,
+"tags": [],
+"id": "his12",
+"image": "his12.jpg"
+},
+{
+"title": "ホーム・アローン",
+"genre": "コメディ",
+"kind": "映画",
+"year": 1990,
+"tags": [],
+"id": "com05",
+"image": "com05.jpg"
+},
+{
+"title": "ミセス・ダウト",
+"genre": "コメディ",
+"kind": "映画",
+"year": 1993,
+"tags": [],
+"id": "com06",
+"image": "com06.jpg"
+},
+{
+"title": "ナイト ミュージアム",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2006,
+"tags": [],
+"id": "com07",
+"image": "com07.jpg"
+},
+{
+"title": "ハングオーバー！ 消えた花ムコと史上最悪の二日酔い",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2009,
+"tags": [],
+"id": "com08",
+"image": "com08.jpg"
+},
+{
+"title": "テルマエ・ロマエ",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2012,
+"tags": [],
+"id": "com09",
+"image": "com09.jpg"
+},
+{
+"title": "翔んで埼玉",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "com10",
+"image": "com10.jpg"
+},
+{
+"title": "記憶にございません！",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "com11",
+"image": "com11.jpg"
+},
+{
+"title": "ザ・マジックアワー",
+"genre": "コメディ",
+"kind": "映画",
+"year": 2008,
+"tags": [],
+"id": "com12",
+"image": "com12.jpg"
+},
+{
+"title": "ブラッシュアップライフ",
+"genre": "コメディ",
+"kind": "シリーズ",
+"year": 2023,
+"tags": [
+"acclaim"
+],
+"id": "com13",
+"image": "com13.jpg"
+},
+{
+"title": "有吉の壁",
+"genre": "コメディ",
+"kind": "シリーズ",
+"year": 2015,
+"tags": [],
+"id": "com14",
+"image": "com14.jpg"
+},
+{
+"title": "ドラえもん",
+"genre": "キッズ",
+"kind": "シリーズ",
+"year": 2005,
+"tags": [],
+"id": "kid03",
+"image": "kid03.jpg"
+},
+{
+"title": "それいけ！アンパンマン",
+"genre": "キッズ",
+"kind": "シリーズ",
+"year": 1988,
+"tags": [],
+"id": "kid04",
+"image": "kid04.jpg"
+},
+{
+"title": "クレヨンしんちゃん",
+"genre": "キッズ",
+"kind": "シリーズ",
+"year": 1992,
+"tags": [],
+"id": "kid05",
+"image": "kid05.jpg"
+},
+{
+"title": "ちいかわ",
+"genre": "キッズ",
+"kind": "シリーズ",
+"year": 2022,
+"tags": [],
+"id": "kid06",
+"image": "kid06.jpg"
+},
+{
+"title": "ポケットモンスター",
+"genre": "キッズ",
+"kind": "シリーズ",
+"year": 2023,
+"tags": [],
+"id": "kid07",
+"image": "kid07.jpg"
+},
+{
+"title": "セサミストリート",
+"genre": "キッズ",
+"kind": "シリーズ",
+"year": 2026,
+"tags": [],
+"id": "kid08",
+"image": "kid08.jpg"
+},
+{
+"title": "ファインディング・ニモ",
+"genre": "キッズ",
+"kind": "映画",
+"year": 2003,
+"tags": [],
+"id": "kid09",
+"image": "kid09.jpg"
+},
+{
+"title": "ミニオンズ",
+"genre": "キッズ",
+"kind": "映画",
+"year": 2015,
+"tags": [],
+"id": "kid10",
+"image": "kid10.jpg"
+},
+{
+"title": "ズートピア",
+"genre": "キッズ",
+"kind": "映画",
+"year": 2016,
+"tags": [],
+"id": "kid11",
+"image": "kid11.jpg"
+},
+{
+"title": "ミュウツーの逆襲 EVOLUTION",
+"genre": "キッズ",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "kid12",
+"image": "kid12.jpg"
+},
+{
+"title": "ショーシャンクの空に",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 1994,
+"tags": [
+"acclaim"
+],
+"id": "dra13",
+"image": "dra13.jpg"
+},
+{
+"title": "フォレスト・ガンプ／一期一会",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 1994,
+"tags": [
+"acclaim"
+],
+"id": "dra14",
+"image": "dra14.jpg"
+},
+{
+"title": "おくりびと",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2008,
+"tags": [
+"acclaim"
+],
+"id": "dra15",
+"image": "dra15.jpg"
+},
+{
+"title": "最強のふたり",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2011,
+"tags": [
+"acclaim"
+],
+"id": "dra16",
+"image": "dra16.jpg"
+},
+{
+"title": "ボヘミアン・ラプソディ",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2018,
+"tags": [],
+"id": "dra17",
+"image": "dra17.jpg"
+},
+{
+"title": "怪物",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2023,
+"tags": [
+"acclaim"
+],
+"id": "dra18",
+"image": "dra18.jpg"
+},
+{
+"title": "万引き家族",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2018,
+"tags": [
+"acclaim"
+],
+"id": "dra19",
+"image": "dra19.jpg"
+},
+{
+"title": "グリーンブック",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2018,
+"tags": [
+"acclaim"
+],
+"id": "dra20",
+"image": "dra20.jpg"
+},
+{
+"title": "パラサイト 半地下の家族",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2019,
+"tags": [
+"acclaim"
+],
+"id": "dra21",
+"image": "dra21.jpg"
+},
+{
+"title": "浅草キッド",
+"genre": "ドラマ",
+"kind": "映画",
+"year": 2021,
+"tags": [],
+"id": "dra22",
+"image": "dra22.jpg"
+},
+{
+"title": "半沢直樹",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2013,
+"tags": [],
+"id": "dra23",
+"image": "dra23.jpg"
+},
+{
+"title": "極悪女王",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2024,
+"tags": [],
+"id": "dra24",
+"image": "dra24.jpg"
+},
+{
+"title": "サンクチュアリ -聖域-",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2023,
+"tags": [],
+"id": "dra25",
+"image": "dra25.jpg"
+},
+{
+"title": "梨泰院クラス",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2020,
+"tags": [],
+"id": "dra26",
+"image": "dra26.jpg"
+},
+{
+"title": "イカゲーム",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2021,
+"tags": [],
+"id": "dra27",
+"image": "dra27.jpg"
+},
+{
+"title": "火花",
+"genre": "ドラマ",
+"kind": "シリーズ",
+"year": 2016,
+"tags": [],
+"id": "dra28",
+"image": "dra28.jpg"
+},
+{
+"title": "名探偵コナン",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 1996,
+"tags": [],
+"id": "mys12",
+"image": "mys12.jpg"
+},
+{
+"title": "SHERLOCK／シャーロック",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2010,
+"tags": [],
+"id": "mys13",
+"image": "mys13.jpg"
+},
+{
+"title": "地面師たち",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 2024,
+"tags": [],
+"id": "mys14",
+"image": "mys14.jpg"
+},
+{
+"title": "警部補・古畑任三郎",
+"genre": "ミステリー",
+"kind": "シリーズ",
+"year": 1994,
+"tags": [],
+"id": "mys15",
+"image": "mys15.jpg"
+},
+{
+"title": "セブン",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 1995,
+"tags": [],
+"id": "mys16",
+"image": "mys16.jpg"
+},
+{
+"title": "ダ・ヴィンチ・コード",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2006,
+"tags": [],
+"id": "mys17",
+"image": "mys17.jpg"
+},
+{
+"title": "容疑者Xの献身",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2008,
+"tags": [],
+"id": "mys18",
+"image": "mys18.jpg"
+},
+{
+"title": "オリエント急行殺人事件",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2017,
+"tags": [],
+"id": "mys19",
+"image": "mys19.jpg"
+},
+{
+"title": "ナイブズ・アウト：グラス・オニオン",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "mys20",
+"image": "mys20.jpg"
+},
+{
+"title": "死刑にいたる病",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "mys21",
+"image": "mys21.jpg"
+},
+{
+"title": "爆弾",
+"genre": "ミステリー",
+"kind": "映画",
+"year": 2025,
+"tags": [],
+"id": "mys22",
+"image": "mys22.jpg"
+},
+{
+"title": "ローマの休日",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 1953,
+"tags": [],
+"id": "rom09",
+"image": "rom09.jpg"
+},
+{
+"title": "タイタニック",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 1997,
+"tags": [],
+"id": "rom10",
+"image": "rom10.jpg"
+},
+{
+"title": "ノッティングヒルの恋人",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 1999,
+"tags": [],
+"id": "rom11",
+"image": "rom11.jpg"
+},
+{
+"title": "世界の中心で、愛をさけぶ",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2004,
+"tags": [],
+"id": "rom12",
+"image": "rom12.jpg"
+},
+{
+"title": "ラ・ラ・ランド",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2016,
+"tags": [
+"acclaim"
+],
+"id": "rom13",
+"image": "rom13.jpg"
+},
+{
+"title": "花束みたいな恋をした",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2021,
+"tags": [],
+"id": "rom14",
+"image": "rom14.jpg"
+},
+{
+"title": "今夜、世界からこの恋が消えても",
+"genre": "ロマンス",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "rom15",
+"image": "rom15.jpg"
+},
+{
+"title": "愛の不時着",
+"genre": "ロマンス",
+"kind": "シリーズ",
+"year": 2019,
+"tags": [],
+"id": "rom16",
+"image": "rom16.jpg"
+},
+{
+"title": "涙の女王",
+"genre": "ロマンス",
+"kind": "シリーズ",
+"year": 2024,
+"tags": [],
+"id": "rom17",
+"image": "rom17.jpg"
+},
+{
+"title": "スター・ウォーズ／新たなる希望",
+"genre": "SF",
+"kind": "映画",
+"year": 1977,
+"tags": [],
+"id": "sf03",
+"image": "sf03.jpg"
+},
+{
+"title": "バック・トゥ・ザ・フューチャー",
+"genre": "SF",
+"kind": "映画",
+"year": 1985,
+"tags": [
+"acclaim"
+],
+"id": "sf04",
+"image": "sf04.jpg"
+},
+{
+"title": "ジュラシック・パーク",
+"genre": "SF",
+"kind": "映画",
+"year": 1993,
+"tags": [],
+"id": "sf05",
+"image": "sf05.jpg"
+},
+{
+"title": "マトリックス",
+"genre": "SF",
+"kind": "映画",
+"year": 1999,
+"tags": [],
+"id": "sf06",
+"image": "sf06.jpg"
+},
+{
+"title": "アベンジャーズ",
+"genre": "SF",
+"kind": "映画",
+"year": 2012,
+"tags": [],
+"id": "sf07",
+"image": "sf07.jpg"
+},
+{
+"title": "インターステラー",
+"genre": "SF",
+"kind": "映画",
+"year": 2014,
+"tags": [
+"acclaim"
+],
+"id": "sf08",
+"image": "sf08.jpg"
+},
+{
+"title": "ゴジラ-1.0",
+"genre": "SF",
+"kind": "映画",
+"year": 2023,
+"tags": [
+"acclaim"
+],
+"id": "sf09",
+"image": "sf09.jpg"
+},
+{
+"title": "デューン 砂の惑星",
+"genre": "SF",
+"kind": "映画",
+"year": 2021,
+"tags": [],
+"id": "sf10",
+"image": "sf10.jpg"
+},
+{
+"title": "アバター",
+"genre": "SF",
+"kind": "映画",
+"year": 2009,
+"tags": [],
+"id": "sf11",
+"image": "sf11.jpg"
+},
+{
+"title": "今際の国のアリス",
+"genre": "SF",
+"kind": "シリーズ",
+"year": 2020,
+"tags": [],
+"id": "sf12",
+"image": "sf12.jpg"
+},
+{
+"title": "三体",
+"genre": "SF",
+"kind": "シリーズ",
+"year": 2024,
+"tags": [],
+"id": "sf13",
+"image": "sf13.jpg"
+},
+{
+"title": "ブラック・ミラー",
+"genre": "SF",
+"kind": "シリーズ",
+"year": 2011,
+"tags": [],
+"id": "sf14",
+"image": "sf14.jpg"
+},
+{
+"title": "リング",
+"genre": "ホラー",
+"kind": "映画",
+"year": 1998,
+"tags": [],
+"id": "hor03",
+"image": "hor03.jpg"
+},
+{
+"title": "呪怨",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2003,
+"tags": [],
+"id": "hor04",
+"image": "hor04.jpg"
+},
+{
+"title": "シックス・センス",
+"genre": "ホラー",
+"kind": "映画",
+"year": 1999,
+"tags": [],
+"id": "hor05",
+"image": "hor05.jpg"
+},
+{
+"title": "死霊館",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2013,
+"tags": [],
+"id": "hor06",
+"image": "hor06.jpg"
+},
+{
+"title": "IT／イット “それ”が見えたら、終わり。",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2017,
+"tags": [],
+"id": "hor07",
+"image": "hor07.jpg"
+},
+{
+"title": "ゲット・アウト",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2017,
+"tags": [],
+"id": "hor08",
+"image": "hor08.jpg"
+},
+{
+"title": "新感染 ファイナル・エクスプレス",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2016,
+"tags": [],
+"id": "hor09",
+"image": "hor09.jpg"
+},
+{
+"title": "ミッドサマー",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2019,
+"tags": [],
+"id": "hor10",
+"image": "hor10.jpg"
+},
+{
+"title": "M3GAN／ミーガン",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2022,
+"tags": [],
+"id": "hor11",
+"image": "hor11.jpg"
+},
+{
+"title": "マッチング",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2024,
+"tags": [],
+"id": "hor12",
+"image": "hor12.jpg"
+},
+{
+"title": "変な家",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2024,
+"tags": [],
+"id": "hor13",
+"image": "hor13.jpg"
+},
+{
+"title": "犬鳴村",
+"genre": "ホラー",
+"kind": "映画",
+"year": 2020,
+"tags": [],
+"id": "hor14",
+"image": "hor14.jpg"
+},
+{
+"title": "呪怨：呪いの家",
+"genre": "ホラー",
+"kind": "シリーズ",
+"year": 2020,
+"tags": [],
+"id": "hor15",
+"image": "hor15.jpg"
+},
+{
+"title": "キングダム（韓国ドラマ）",
+"genre": "ホラー",
+"kind": "シリーズ",
+"year": 2019,
+"tags": [],
+"id": "hor16",
+"image": "hor16.jpg"
+},
+{
+"title": "スイート・ホーム －俺と世界の絶望－",
+"genre": "ホラー",
+"kind": "シリーズ",
+"year": 2020,
+"tags": [],
+"id": "hor17",
+"image": "hor17.jpg"
+},
+{
+"title": "ザ・ホーンティング・オブ・ヒルハウス",
+"genre": "ホラー",
+"kind": "シリーズ",
+"year": 2018,
+"tags": [],
+"id": "hor18",
+"image": "hor18.jpg"
+}
+]
