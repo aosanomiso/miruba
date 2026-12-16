@@ -177,10 +177,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* 動き：アイコンごとに意味に合った動き（約1秒・1回）。検索＝虫めがねが左右を見回す／メタファ＝お化けがふわっと浮いて揺れる／複合＝その2つを同時に */
 .mi svg{overflow:visible}
 .mi svg,.mi .gh,.mi .mg{transform-box:fill-box;transform-origin:50% 60%}
-/* 案C(12/16)：アイコン全体が少し大きくなってうっすら光る＋各アイコン固有の動きを2回（1回0.85秒）。タブの枠からはみ出さない */
-.tab[data-tab="search"]{overflow:hidden;position:relative}
-.tab.hl{animation:tabhl 1.6s ease-in-out}
-@keyframes tabhl{0%,100%{background-color:transparent}30%,65%{background-color:#ffffff24}}
+/* 案C(12/16)：アイコン全体が少し大きくなってうっすら光る＋各アイコン固有の動きを2回（1回0.85秒）。タブの枠の表示や切り取りはしない（大きさだけ控えめにした） */
 .mi.fire{animation:pop 1.7s ease-in-out;position:relative;z-index:5}
 .mi.fire svg,.mi.fire g{animation-iteration-count:2!important}
 @keyframes pop{0%{transform:none;filter:none}15%{transform:scale(1.28) translateY(-1.5px);filter:drop-shadow(0 0 3px rgba(255,255,255,.6))}40%{transform:scale(1.16) translateY(-1px)}60%{transform:scale(1.26) translateY(-1.5px);filter:drop-shadow(0 0 3px rgba(255,255,255,.6))}85%{transform:scale(1.06)}100%{transform:none;filter:none}}
@@ -278,7 +275,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwWKTbdT45aqdISUv0i-OuXtjXh1TGSLFzjYEFOOmyzt4SLlHdecv_Q43BgVayQGi9z/exec';
-const APPV = '12/16-9'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/16-10'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -564,7 +561,7 @@ function fire(why){
  if(!T||T.done||T.pressed||T.trig.length>=S.max) return;
  T.trig.push(tt()); T.armed=false; T.lastAct=now(); T.lastFire=now();
  if(T.cond.motion){
-  const a=$('#sic'); if(a){const tb=a.closest('.tab');a.classList.remove('fire');tb&&tb.classList.remove('hl');void a.offsetWidth;a.classList.add('fire');tb&&tb.classList.add('hl')}
+  const a=$('#sic'); if(a){a.classList.remove('fire');void a.offsetWidth;a.classList.add('fire')}
   log('motion_fire',`${T.trig.length}/${why}`);
  } else log('trigger_virtual',`${T.trig.length}/${why}`);
 }
@@ -609,16 +606,6 @@ let XPM='pick';
 let WAKE=null;
 async function keepAwake(){try{if('wakeLock' in navigator&&!WAKE){WAKE=await navigator.wakeLock.request('screen');WAKE.addEventListener('release',()=>{WAKE=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T&&T.started&&!T.done)keepAwake()});
-/* 新しい版が公開されていたら、試行中でないときに自動で読み込み直す（iPhone のホーム画面アプリは古いページを持ち続けるため） */
-async function checkUpdate(){
- if(!STANDALONE||(T&&!T.done))return;
- try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});if(!r.ok)return;
-  const m=(await r.text()).match(/const APPV = '([^']+)'/);if(!m||m[1]===APPV)return;
-  const k='updTried.'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
-  if(T&&!T.done)return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
-addEventListener('pageshow',()=>checkUpdate());
-setTimeout(checkUpdate,800);
 function goFull(){keepAwake();try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
 
 /* ---------- Notion（試行ログ）へ自動で1行追加 ---------- */
@@ -808,7 +795,7 @@ function renderXP(){
   <button class="xb pri" id="saveIc">アイコンを保存</button>
   <p class="note">線の色は stroke="currentColor" にすると、ほかのタブと同じ色で表示されます。メタファアイコンは検索画面の「${(G.find(g=>g.id===MGENRE)||{}).name}」ジャンルにも使われます。動きはアイコンごとに違います（検索＝見回す／メタファ＝UFOが左右に揺れながら浮き、光線が点滅／複合＝その両方、どれも約1秒）。</p></div>
  <div class="card"><h3>トリガーと時間</h3>
-  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1.5秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（少し大きくなってうっすら光る＋アイコン固有の動き×2、タブの枠からはみ出さない）。</p>
+  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1.5秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（少し大きくなってうっすら光る＋アイコン固有の動き×2）。</p>
   <label class="chk"><input type="checkbox" id="lbl" ${S.labels?'checked':''}>検索以外のタブに文字ラベルを出す</label>
   <label class="chk"><input type="checkbox" id="shot" ${S.home==='shot'?'checked':''}>ホーム画面をスクショ画像にする（作品は押せない）</label>
   <p class="note">動きは1回約1秒。アイコンを押したら、その試行では動きません。静止条件でも同じタイミングを「trigger_virtual」として記録します。</p></div>
