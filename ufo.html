@@ -6,12 +6,15 @@
 <title>OTT探索プロトタイプ（メタファ2）</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MIRUBA">
-<meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="miruba-icon.png"><link rel="manifest" href="manifest-ufo.webmanifest">
+<meta name="theme-color" content="#141414"><link rel="apple-touch-icon" href="miruba-icon.png"><link rel="manifest" href="manifest-ufo.webmanifest">
 <meta name="claude:search" content="A phone-sized video streaming app prototype for a usability experiment: a dark home screen with poster rows, a search screen with genre icons, title pages and a bottom tab bar. An experimenter menu sets the participant, runs six icon and motion conditions in a counterbalanced order, times five-minute trials and exports interaction logs as CSV. Resembles a mobile streaming service.">
 <script>
 /* iPhoneのホーム画面アプリでは、画面の高さがCSSで正しく取れず下に黒い帯が出ることがあるため、端末の画面の高さを直接使う */
-(function(){function f(){var sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
- var h=sa&&innerHeight>innerWidth?Math.max(screen.height,innerHeight):innerHeight;document.documentElement.style.setProperty('--appH',h+'px')}
+(function(){function f(){var sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),de=document.documentElement;
+ /* アプリの高さ＝実際に描ける高さ。ホーム画面アプリで画面の下端まで描けない端末では、ホームバー用の余白を足さない */
+ var h=innerHeight;try{var p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:1px;height:100dvh;visibility:hidden;pointer-events:none';de.appendChild(p);if(p.offsetHeight>0)h=Math.min(h,p.offsetHeight);p.remove()}catch(e){}
+ de.style.setProperty('--appH',h+'px');
+ if(sa&&h>innerWidth&&screen.height-h>20) de.style.setProperty('--sab','0px'); else de.style.removeProperty('--sab')}
  f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)});addEventListener('pageshow',f)})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +46,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(min-width:520px){.device{width:390px;height:min(844px,calc(100dvh - 32px));border-radius:42px;box-shadow:0 0 0 10px #1d1d22,0 0 0 11px #34343c,0 30px 80px rgba(0,0,0,.7)}}
 .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;scrollbar-width:none;display:none;padding-top:env(safe-area-inset-top)}
 .screen.on{display:block}.screen::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
-.toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2b31;color:#fff;font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80;white-space:nowrap}
+.toast{position:absolute;left:50%;bottom:calc(96px + var(--sab,env(safe-area-inset-bottom)));transform:translateX(-50%);background:#2b2b31;color:#fff;font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
 <div class="stage"><div class="device" id="dev">
@@ -93,7 +96,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pc.land{width:168px;aspect-ratio:16/9}.grid3 .pc.land{width:auto}
 .sa{background:#1b1b1d}.sa .ln{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:16/9;background-repeat:no-repeat}.sa .po{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:300/420;background-repeat:no-repeat}
 .shero{position:relative;margin:0 4px}.shero img{display:block;width:100%;height:auto}.hz{position:absolute;left:7%;right:7%}
-.foot{height:calc(110px + env(safe-area-inset-bottom))}
+.foot{height:calc(110px + var(--sab,env(safe-area-inset-bottom)))}
 .top10{position:absolute;right:0;top:0;z-index:2;background:var(--acc);color:#fff;font-size:8px;line-height:1;font-weight:900;text-align:center;padding:3px 3px 4px;border-radius:0 6px 0 3px}.top10 b{display:block;font-size:12px}
 .prog{position:absolute;left:8px;right:8px;bottom:6px;height:3px;background:#ffffff40;border-radius:2px;z-index:2}.prog i{display:block;height:100%;background:var(--acc);border-radius:2px}
 </style>
@@ -151,7 +154,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .det .ban .art{border-radius:0}.det .ban .tt{display:none}
 .det .cl{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:36px;height:36px;border-radius:50%;background:#000a;display:grid;place-items:center;z-index:2}
 .det .cl svg{width:20px;height:20px}
-.det .bd{padding:14px 16px calc(120px + env(safe-area-inset-bottom))}
+.det .bd{padding:14px 16px calc(120px + var(--sab,env(safe-area-inset-bottom)))}
 .det h2{margin:0 0 6px;font-size:24px;line-height:1.2;font-weight:900}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--dim);margin-bottom:12px}
 .meta .m{color:#46d369;font-weight:700}.meta .age{border:1px solid #777;border-radius:3px;padding:0 4px;font-size:11px;line-height:18px}
@@ -164,7 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="det" id="det"></div>
 
 <style>
-.tabs{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:68px;padding:6px;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:4px;background:#2a2a2cd9;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffff1a;border-radius:34px;z-index:30;box-shadow:0 8px 30px #000a}
+.tabs{position:absolute;left:14px;right:14px;bottom:calc(12px + var(--sab,env(safe-area-inset-bottom)));height:68px;padding:6px;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:4px;background:#2a2a2cd9;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffff1a;border-radius:34px;z-index:30;box-shadow:0 8px 30px #000a}
 .tab{display:grid;place-items:center;align-content:center;gap:2px;color:#9c9ca3;height:56px;border-radius:28px}
 .tab.on{color:#fff;background:#ffffff14}
 .tab .ic{position:relative;width:28px;height:28px;display:block}
@@ -192,7 +195,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <nav class="tabs" id="tabs"></nav>
 
 <style>
-.ov{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;overscroll-behavior:none;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.ov{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;overscroll-behavior:none;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + var(--sab,env(safe-area-inset-bottom)));overflow-y:auto}
 .ov.on{display:flex;flex-direction:column}
 .rd{margin:auto 0;text-align:left}
 .rd .logo{font-size:28px}
@@ -272,7 +275,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = '';
-const APPV = '12/16-4'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/16-5'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
