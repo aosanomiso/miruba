@@ -32,8 +32,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <style>
 .stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#1a1a20,#050506)}
 .device{position:relative;width:100vw;height:100dvh;background:var(--bg);overflow:hidden;overflow:clip}
+/* スマホ：外枠を画面の四隅に固定（iPhoneのホーム画面アプリでは 100dvh が画面より短くなり、下に黒い帯が出るため） */
+@media(max-width:519px){html,body,.stage{background:var(--bg)}.device{position:fixed;top:0;right:0;bottom:0;left:0;width:auto;height:auto}}
 @media(min-width:520px){.device{width:390px;height:min(844px,calc(100dvh - 32px));border-radius:42px;box-shadow:0 0 0 10px #1d1d22,0 0 0 11px #34343c,0 30px 80px rgba(0,0,0,.7)}}
-.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:none;padding-top:env(safe-area-inset-top)}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;scrollbar-width:none;display:none;padding-top:env(safe-area-inset-top)}
 .screen.on{display:block}.screen::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
 .toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2b31;color:#fff;font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80;white-space:nowrap}
 .toast.on{opacity:1}
@@ -41,7 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="stage"><div class="device" id="dev">
 
 <style>
-.top{position:sticky;top:env(safe-area-inset-top);z-index:5;display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;background:#141414f2}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;background:#141414f2}
 .top b{font-size:24px;font-weight:900;letter-spacing:-.01em}
 .top .sp{flex:1}.top .hb{width:40px;height:40px;display:grid;place-items:center;color:#fff}.top .hb svg{width:26px;height:26px}
 .mk{width:22px;height:32px;display:grid;place-items:center;background:var(--acc);color:#141414;font-weight:900;font-size:20px;border-radius:3px}
@@ -92,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <section class="screen" id="s-home"><div class="top"><span class="mk" aria-hidden="true">M</span><b>ホーム</b><span class="sp"></span><button class="hb" data-me="キャスト" aria-label="キャスト" id="hc"></button><button class="hb" data-me="ダウンロード" aria-label="ダウンロード" id="hd"></button><button class="hb" data-me="通知" aria-label="通知" id="hn"></button></div><div class="chips" id="chips"></div><div id="homeBody"></div><div class="foot"></div></section>
 
 <style>
-.sh{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);padding:12px 14px 10px}
+.sh{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 10px}
 .sbox{display:flex;align-items:center;gap:8px;height:42px;border-radius:8px;background:#2a2a30;padding:0 12px}
 .sbox svg{width:20px;height:20px;color:#9b9ba5;flex:none}
 .sbox input{flex:1;background:none;border:0;outline:0;font-size:16px;height:100%}
@@ -112,7 +114,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px}
 .grid3 .pc{width:auto}
 .empty{color:var(--dim);font-size:14px;padding:24px 14px;text-align:center}
-.gh{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px;position:sticky;top:env(safe-area-inset-top);background:var(--bg);z-index:5}
+.gh{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
 .gh button{width:44px;height:44px;display:grid;place-items:center}.gh svg{width:24px;height:24px}
 .gh h2{margin:0;font-size:18px}
 </style>
@@ -137,7 +139,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </section>
 
 <style>
-.det{position:absolute;inset:0;background:var(--bg);z-index:20;overflow-y:auto;scrollbar-width:none;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.det{position:absolute;inset:0;background:var(--bg);z-index:20;overflow-y:auto;overscroll-behavior:none;scrollbar-width:none;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .det.on{transform:none;visibility:visible}
 .det .ban{position:relative;aspect-ratio:16/10}
 .det .ban .art{border-radius:0}.det .ban .tt{display:none}
@@ -186,7 +188,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <nav class="tabs" id="tabs"></nav>
 
 <style>
-.ov{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.ov{position:absolute;inset:0;z-index:60;background:var(--bg);display:none;overscroll-behavior:none;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
 .ov.on{display:flex;flex-direction:column}
 .rd{margin:auto 0;text-align:left}
 .rd .logo{font-size:28px}
@@ -207,7 +209,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="mod" id="mod"><div class="box" id="modBox"></div></div>
 
 <style>
-.xp{position:absolute;inset:0;z-index:90;background:#111114;display:none;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 14px 40px;-webkit-user-select:text;user-select:text}
+.xp{position:absolute;inset:0;z-index:90;background:#111114;display:none;overflow-y:auto;overscroll-behavior:none;padding:calc(10px + env(safe-area-inset-top)) 14px 40px;-webkit-user-select:text;user-select:text}
 .xp.on{display:block}
 .xp header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px 12px}
 .xp header b{font-size:18px}
