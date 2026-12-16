@@ -19,7 +19,10 @@
 :root{color-scheme:dark;--bg:#141414;--panel:#17171b;--card:#1f1f25;--line:#2c2c33;--ink:#f5f5f7;--dim:#a2a2ac;--acc:#ff5a5f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:#050506;color:var(--ink);font:15px/1.5 "Noto Sans JP",system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#050506;color:var(--ink);font:15px/1.5 "Noto Sans JP",system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+/* iPhone：ステータスバー（時計など）の下に画面の中身が透けないよう、上端を塗る */
+.device::after{content:'';position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#141414;z-index:55;pointer-events:none}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,7 +31,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <body>
 <style>
 .stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#1a1a20,#050506)}
-.device{position:relative;width:100vw;height:100dvh;background:var(--bg);overflow:hidden}
+.device{position:relative;width:100vw;height:100dvh;background:var(--bg);overflow:hidden;overflow:clip}
 @media(min-width:520px){.device{width:390px;height:min(844px,calc(100dvh - 32px));border-radius:42px;box-shadow:0 0 0 10px #1d1d22,0 0 0 11px #34343c,0 30px 80px rgba(0,0,0,.7)}}
 .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;display:none;padding-top:env(safe-area-inset-top)}
 .screen.on{display:block}.screen::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
@@ -38,7 +41,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="stage"><div class="device" id="dev">
 
 <style>
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;background:#141414f2}
+.top{position:sticky;top:env(safe-area-inset-top);z-index:5;display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;background:#141414f2}
 .top b{font-size:24px;font-weight:900;letter-spacing:-.01em}
 .top .sp{flex:1}.top .hb{width:40px;height:40px;display:grid;place-items:center;color:#fff}.top .hb svg{width:26px;height:26px}
 .mk{width:22px;height:32px;display:grid;place-items:center;background:var(--acc);color:#141414;font-weight:900;font-size:20px;border-radius:3px}
@@ -89,7 +92,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <section class="screen" id="s-home"><div class="top"><span class="mk" aria-hidden="true">M</span><b>ホーム</b><span class="sp"></span><button class="hb" data-me="キャスト" aria-label="キャスト" id="hc"></button><button class="hb" data-me="ダウンロード" aria-label="ダウンロード" id="hd"></button><button class="hb" data-me="通知" aria-label="通知" id="hn"></button></div><div class="chips" id="chips"></div><div id="homeBody"></div><div class="foot"></div></section>
 
 <style>
-.sh{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 10px}
+.sh{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);padding:12px 14px 10px}
 .sbox{display:flex;align-items:center;gap:8px;height:42px;border-radius:8px;background:#2a2a30;padding:0 12px}
 .sbox svg{width:20px;height:20px;color:#9b9ba5;flex:none}
 .sbox input{flex:1;background:none;border:0;outline:0;font-size:16px;height:100%}
@@ -109,7 +112,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px}
 .grid3 .pc{width:auto}
 .empty{color:var(--dim);font-size:14px;padding:24px 14px;text-align:center}
-.gh{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.gh{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px;position:sticky;top:env(safe-area-inset-top);background:var(--bg);z-index:5}
 .gh button{width:44px;height:44px;display:grid;place-items:center}.gh svg{width:24px;height:24px}
 .gh h2{margin:0;font-size:18px}
 </style>
@@ -589,7 +592,11 @@ function startTrial(){
 function stopTimers(){clearTimeout(firstTimer);clearInterval(tick);clearTimeout(endTimer)}
 let XPM='pick';
 /* 試行を始めるとき全画面にする（対応している端末・ブラウザだけ。iPhoneのSafariは非対応） */
-function goFull(){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+/* 試行中は画面を消さない（対応端末のみ。iPhoneは iOS 16.4以降） */
+let WAKE=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!WAKE){WAKE=await navigator.wakeLock.request('screen');WAKE.addEventListener('release',()=>{WAKE=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T&&T.started&&!T.done)keepAwake()});
+function goFull(){keepAwake();try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
 
 /* ---------- Notion（試行ログ）へ自動で1行追加 ---------- */
 const NOTION_DS='4380909e-c897-8101-88bb-000b15ddf5ac';
@@ -614,8 +621,13 @@ function notionPage(r){
 }
 let MCP=null;
 let SENDING=false;
+/* 選択画面・実験者メニューに送信の状態を出す（実験者が確認する用） */
+function sendStatus(){const n=$('#nq');if(!n||!STANDALONE)return;const q=LS.get('notionQ',[]).length;
+ n.style.color=!GAS_URL||q?'#ffcf8a':'#8ef0b0';
+ n.textContent=!GAS_URL?`⚠ 記録の送信先が未設定です（この端末にだけ保存：未送信${q}件）`:q?`記録：未送信 ${q}件（通信できるときに自動で再送）`:'記録：すべて送信済み'}
 async function flushRemote(){
- if(SENDING||!GAS_URL) return; SENDING=true;
+ if(!GAS_URL){sendStatus();return}
+ if(SENDING) return; SENDING=true;
  let q=LS.get('notionQ',[]);
  while(q.length){
   const key=q[0], r=TRIALS.find(t=>t.key===key);
@@ -627,7 +639,7 @@ async function flushRemote(){
   }catch(e){ console.warn('send',e); break; }
  }
  SENDING=false;
- const n=$('#nq'); if(n) n.textContent=q.length?`未送信：${q.length}件（通信できるときに自動で再送）`:'送信：すべて完了';
+ sendStatus();
 }
 async function flushNotion(){
  if(STANDALONE) return flushRemote();
@@ -711,6 +723,14 @@ $('#gback').innerHTML=I.back; $('#hc').innerHTML=I.cast; $('#hd').innerHTML=I.dl
 document.addEventListener('visibilitychange',()=>log(document.hidden?'page_hidden':'page_visible'));
 /* 実験中の中断：左上を1.5秒長押し */
 const dev=$('#dev');
+/* iPhone：キーボードやフォーカスで外枠ごとずれることがあるので、外枠・ページは常に左上に戻す（中の画面のスクロールはそのまま） */
+const pin=()=>{if(dev.scrollTop||dev.scrollLeft){dev.scrollTop=0;dev.scrollLeft=0}const st=$('.stage');if(st.scrollTop)st.scrollTop=0;if(window.scrollY||window.scrollX)window.scrollTo(0,0)};
+dev.addEventListener('scroll',e=>{if(e.target===dev)pin()});
+/* iPhone：2本指の拡大縮小を止める（Safariは user-scalable=no を無視するため） */
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+window.addEventListener('scroll',pin,{passive:true});
+document.addEventListener('focusout',()=>setTimeout(pin,60));
+if(window.visualViewport) visualViewport.addEventListener('resize',()=>setTimeout(pin,60));
 dev.addEventListener('pointerdown',e=>{const r=dev.getBoundingClientRect();if(e.clientX-r.left<64&&e.clientY-r.top<64){clearTimeout(longT);longT=setTimeout(()=>{if(T&&T.started&&!T.done){log('xp_menu');modal(`<h4>実験者メニュー</h4><p>この試行を中断しますか？中断した試行も記録に残ります。</p><div class="bb"><button class="b g" id="mcont">続ける</button><button class="b w" id="mabort">中断する</button></div>`)}},1500)}},true);
 ['pointerup','pointercancel'].forEach(ev=>dev.addEventListener(ev,()=>clearTimeout(longT),true));
 
@@ -736,7 +756,9 @@ function renderXP(){
    const btn=n=>{const d=isDone(n), on=n===nxt; return `<button class="pkb${d?' done':on?' nx':' lock'}" ${on?`data-pk="${n}"`:'disabled'}><b>${n===0?'練習':n+'回目'}</b>${d?'<span>✓ 終了</span>':on?'<em>次はこれ</em>':'<span class="lk">まだ選べません</span>'}</button>`};
    return btn(0)+`<div class="pkg">${[1,2,3,4,5,6].map(btn).join('')}</div>`})()}
   ${allDone?'<p class="pkend">6回すべて終わりました。ありがとうございました。</p>':''}
-  <button class="lnk" id="toFull">実験者メニュー</button><button class="lnk" id="rst" style="margin-top:4px">最初からやり直す（実験者用）</button></div>`;
+  <p class="note" id="nq" style="text-align:center;margin-top:26px"></p>
+  <button class="lnk" id="toFull" style="margin-top:4px">実験者メニュー</button><button class="lnk" id="rst" style="margin-top:4px">最初からやり直す（実験者用）</button></div>`;
+  sendStatus(); flushNotion();
   return;
  }
  const ic=k=>`<div><span class="ic ${mcls(k)}">${iconSVG(k)}</span>${k==='search'?'検索':k==='composite'?'複合':'メタファ'}<br>${k==='search'?'確定':iconSrc(k)==='placeholder'?'<b style="color:#ffcf8a">仮アイコン</b>':'設定済み'}</div>`;
