@@ -186,10 +186,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* 動き：アイコンごとに意味に合った動き（約1秒・1回）。検索＝虫めがねが左右を見回す／メタファ＝お化けがふわっと浮いて揺れる／複合＝その2つを同時に */
 .mi svg{overflow:visible}
 .mi svg,.mi .gh,.mi .mg{transform-box:fill-box;transform-origin:50% 60%}
-/* 案C(12/16)：アイコン全体が少し大きくなってうっすら光る＋各アイコン固有の動きを2回（1回0.85秒）。タブの枠の表示や切り取りはしない（大きさだけ控えめにした） */
+/* 案C(12/16→12/17 光なし)：アイコン全体が少し大きくなる＋各アイコン固有の動きを2回（1回0.85秒）。タブの枠の表示や切り取りはしない（大きさだけ控えめにした） */
 .mi.fire{animation:pop 1.7s ease-in-out;position:relative;z-index:5}
 .mi.fire svg,.mi.fire g{animation-iteration-count:2!important}
-@keyframes pop{0%{transform:none;filter:none}15%{transform:scale(1.28) translateY(-1.5px);filter:drop-shadow(0 0 3px rgba(255,255,255,.6))}40%{transform:scale(1.16) translateY(-1px)}60%{transform:scale(1.26) translateY(-1.5px);filter:drop-shadow(0 0 3px rgba(255,255,255,.6))}85%{transform:scale(1.06)}100%{transform:none;filter:none}}
+@keyframes pop{0%{transform:none}15%{transform:scale(1.28) translateY(-1.5px)}40%{transform:scale(1.16) translateY(-1px)}60%{transform:scale(1.26) translateY(-1.5px)}85%{transform:scale(1.06)}100%{transform:none}}
 .m-search.fire svg{animation:look .85s ease-in-out}
 .m-metaphor.fire svg{animation:float .85s ease-in-out}
 .m-composite.fire .gh{animation:floatS .85s ease-in-out}
@@ -282,7 +282,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = '';
-const APPV = '12/16-11'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/17-1'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -850,7 +850,7 @@ function renderXP(){
   <button class="xb pri" id="saveIc">アイコンを保存</button>
   <p class="note">線の色は stroke="currentColor" にすると、ほかのタブと同じ色で表示されます。メタファアイコンは検索画面の「${(G.find(g=>g.id===MGENRE)||{}).name}」ジャンルにも使われます。動きはアイコンごとに違います（検索＝見回す／試作＝全試行パターン4（検索＋お化け）。自動では動かず、指で輪郭をなぞると光る／複合＝その両方、どれも約1秒）。</p></div>
  <div class="card"><h3>トリガーと時間</h3>
-  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1.5秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（少し大きくなってうっすら光る＋アイコン固有の動き×2）。</p>
+  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1.5秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（少し大きくなる＋アイコン固有の動き×2。光らない）。</p>
   <label class="chk"><input type="checkbox" id="lbl" ${S.labels?'checked':''}>検索以外のタブに文字ラベルを出す</label>
   <label class="chk"><input type="checkbox" id="shot" ${S.home==='shot'?'checked':''}>ホーム画面をスクショ画像にする（作品は押せない）</label>
   <p class="note">動きは1回約1秒。アイコンを押したら、その試行では動きません。静止条件でも同じタイミングを「trigger_virtual」として記録します。</p></div>
