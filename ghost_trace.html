@@ -288,7 +288,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = '';
-const APPV = '12/17-3'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/17-4'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -384,9 +384,9 @@ const wrow = id => (Math.max(1,pnum(id))-1+VOFF)%6;
 const condAt = n => Object.assign({},CONDS[3],{motion:false,label:'パターン4 検索＋メタファ（試作：指でなぞる・自動の動きなし）'}); /* 試作：全試行パターン4 */
 
 /* ---------- 設定・保存 ---------- */
-const DEF = {scene:'平日の夜。夕食とお風呂を済ませて、寝るまで1時間ほど空いています。今から1人で観る作品を1つ選んでください。',pid:'T01',dur:300,first:1.5,idle:1.5,max:12,every:5,gap:3,labels:false,home:'shot'};
+const DEF = {scene:'平日の夜。夕食とお風呂を済ませて、寝るまで1時間ほど空いています。今から1人で観る作品を1つ選んでください。',pid:'T01',dur:300,first:1,idle:1.5,max:12,every:5,gap:3,labels:false,home:'shot'};
 let S = Object.assign({},DEF,LS.get('settings',{}));
-Object.assign(S,{dur:300,first:1.5,idle:1.5,max:12,every:5,gap:3}); /* 改訂(12/16)：30秒前後で決める人に合わせる。1回目1.5秒後・2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（スクロールし続けていても動く）・動きどうしは3秒以上あける・1試行で最大12回・1試行5分 */
+Object.assign(S,{dur:300,first:1,idle:1.5,max:12,every:5,gap:3}); /* 改訂(12/16、1回目は12/17に1秒へ)：30秒前後で決める人に合わせる。1回目1秒後・2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（スクロールし続けていても動く）・動きどうしは3秒以上あける・1試行で最大12回・1試行5分 */
 let ICON = Object.assign({composite:'',metaphor:''},LS.get('icons',{}));
 let TRIALS = LS.get('trials',[]);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -856,7 +856,7 @@ function renderXP(){
   <button class="xb pri" id="saveIc">アイコンを保存</button>
   <p class="note">線の色は stroke="currentColor" にすると、ほかのタブと同じ色で表示されます。メタファアイコンは検索画面の「${(G.find(g=>g.id===MGENRE)||{}).name}」ジャンルにも使われます。動きはアイコンごとに違います（検索＝見回す／試作＝全試行パターン4（検索＋お化け）。自動では動かず、指で輪郭をなぞると光る／複合＝その両方、どれも約1秒）。</p></div>
  <div class="card"><h3>トリガーと時間</h3>
-  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1.5秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（どのアイコンも1.2倍にふくらんで戻る×2。首振りや固有の動き・光はなし）。</p>
+  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約1.7秒（どのアイコンも1.2倍にふくらんで戻る×2。首振りや固有の動き・光はなし）。</p>
   <label class="chk"><input type="checkbox" id="lbl" ${S.labels?'checked':''}>検索以外のタブに文字ラベルを出す</label>
   <label class="chk"><input type="checkbox" id="shot" ${S.home==='shot'?'checked':''}>ホーム画面をスクショ画像にする（作品は押せない）</label>
   <p class="note">動きは1回約1秒。アイコンを押したら、その試行では動きません。静止条件でも同じタイミングを「trigger_virtual」として記録します。</p></div>
