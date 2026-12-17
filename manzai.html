@@ -36,11 +36,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* 12/17：検索・複合・メタファの全アイコン共通で、1.0→1.4→1.0 のパルスを2回（1回1.4秒、計約2.8秒。12/17-5）。
+/* 12/17：検索・複合・メタファの全アイコン共通で、1.0→1.6→1.0 のパルスを2回（1回1.4秒、計約2.8秒。12/17-6。12/17-5 は1.4倍）。
    アイコン固有の動き（首振り・浮く・跳ねる・ツッコミ・光線の点滅）や移動・回転・光はしない */
 .ic.mi.fire{animation:pulse12 1.4s ease-in-out 2}
 .ic.mi.fire svg,.ic.mi.fire g{animation:none!important}
-@keyframes pulse12{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes pulse12{0%,100%{transform:scale(1)}50%{transform:scale(1.6)}}
 </style>
 </head>
 <body>
@@ -283,7 +283,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwWKTbdT45aqdISUv0i-OuXtjXh1TGSLFzjYEFOOmyzt4SLlHdecv_Q43BgVayQGi9z/exec';
-const APPV = '12/17-5'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/17-6'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -803,7 +803,7 @@ function renderXP(){
   <button class="xb pri" id="saveIc">アイコンを保存</button>
   <p class="note">線の色は stroke="currentColor" にすると、ほかのタブと同じ色で表示されます。メタファアイコンは検索画面の「${(G.find(g=>g.id===MGENRE)||{}).name}」ジャンルにも使われます。動きはアイコンごとに違います（検索＝見回す／メタファ＝漫才コンビが跳ねて、右の人がツッコミを入れる／複合＝その両方、どれも約1秒）。</p></div>
  <div class="card"><h3>トリガーと時間</h3>
-  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約2.8秒（どのアイコンも1.4倍にふくらんで戻る×2、1回1.4秒。首振りや固有の動き・光はなし）。</p>
+  <p class="note" style="margin:0 0 10px">固定：1試行5分／1回目はホームを開いて1秒後（スクロール中でも動く）／2回目以降は操作が1.5秒止まったとき、または前の動きから5秒たったとき（動きどうしは3秒以上あける）／1試行で最大12回（1回目を含む）／1回約2.8秒（どのアイコンも1.6倍にふくらんで戻る×2、1回1.4秒。首振りや固有の動き・光はなし）。</p>
   <label class="chk"><input type="checkbox" id="lbl" ${S.labels?'checked':''}>検索以外のタブに文字ラベルを出す</label>
   <label class="chk"><input type="checkbox" id="shot" ${S.home==='shot'?'checked':''}>ホーム画面をスクショ画像にする（作品は押せない）</label>
   <p class="note">動きは1回約1秒。アイコンを押したら、その試行では動きません。静止条件でも同じタイミングを「trigger_virtual」として記録します。</p></div>
