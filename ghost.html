@@ -128,6 +128,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sl .pl svg{width:14px;height:14px;margin-left:2px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px}
 .grid3 .pc{width:auto}
+.grid3.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cl-c .vid .vf{position:absolute;inset:0;background-repeat:no-repeat;transform-origin:50% 45%}
+.cl-c .vt{position:absolute;left:8px;top:8px;z-index:2;font-size:10.5px;font-weight:700;background:#000b;border-radius:4px;padding:2px 6px}
+.cl-c .vp{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff33;z-index:2}
+.cl-c .vp i{display:block;height:100%;width:0;background:var(--acc)}
+#s-clips:not(.on) .vf,#s-clips:not(.on) .vp i{animation-play-state:paused}
+@keyframes clipv{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes clipk{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes clipp{from{width:0}to{width:100%}}
 .empty{color:var(--dim);font-size:14px;padding:24px 14px;text-align:center}
 .gh{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
 .gh button{width:44px;height:44px;display:grid;place-items:center}.gh svg{width:24px;height:24px}
@@ -279,7 +288,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwWKTbdT45aqdISUv0i-OuXtjXh1TGSLFzjYEFOOmyzt4SLlHdecv_Q43BgVayQGi9z/exec';
-const APPV = '12/17-6'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/21-1'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -484,24 +493,42 @@ function renderHome(){
  + rows.map(([k,n,items])=>`<div class="row" data-src="home:${k}"><h3>${n}</h3><div class="rail" data-row="${k}">${['top','topS','topM'].includes(k)?items.map((t,i)=>`<div class="rk"><span class="n">${i+1}</span>${pc(t)}</div>`).join(''):k==='cont'?items.map((t,i)=>pc(t,`<span class="prog"><i style="width:${20+((i*37)%70)}%"></i></span>`)).join(''):items.map(t=>pc(t)).join('')}</div></div>`).join('');
  $('#s-home').scrollTop=0;
 }
+/* 検索・クリップ・ジャンルは、ホームと同じ実在作品のサムネ（shot.json）を使う。読めないときは従来の架空作品 */
+let POOL=[];
+const gTxt = t => {const D=DET[t.name];return D?(D.genres||''):''};
+const inGenre = (t,g) => (!t.gu&&t.g===g.id) || [g.name,...g.al].some(a=>gTxt(t).includes(a));
+const gName = t => t.gu ? ((gTxt(t).split('、')[0])||'作品') : GM[t.g].name;
+function buildPool(){
+ if(!SHOT) return; const seen=new Set();
+ POOL=[]; SHOT.rows.forEach(row=>row.items.forEach(it=>{if(!it.name||seen.has(it.name)||it.shot.k!=='land')return;seen.add(it.name);POOL.push(it)}));
+ if(T){renderClips(); if(!$('#q').value) renderSearchHome();}
+}
 function renderClips(){
- const items=shuffle(TITLES.filter(inSet),rng(7000+T.set*11)).slice(0,10);
- $('#clBody').innerHTML=items.map(t=>`<button class="cl-c" data-id="${t.id}"><span class="th">${art(t,true)}<span class="pl">${I.play}</span></span><b>${esc(t.name)}</b><small>${GM[t.g].name} ・ 予告編</small></button>`).join('');
+ const src=POOL.filter(t=>{const D=DET[t.name];return D&&D.sp&&D.n>=6});
+ if(!src.length){
+  const items=shuffle(TITLES.filter(inSet),rng(7000+T.set*11)).slice(0,10);
+  $('#clBody').innerHTML=items.map(t=>`<button class="cl-c" data-id="${t.id}"><span class="th">${art(t,true)}<span class="pl">${I.play}</span></span><b>${esc(t.name)}</b><small>${GM[t.g].name} ・ 予告編</small></button>`).join('');return}
+ const items=shuffle(src,rng(7000+T.set*11)).slice(0,10), per=2.6;
+ $('#clBody').innerHTML=items.map((t,k)=>{const D=DET[t.name],n=D.n,dur=(n*per).toFixed(1),dl=`animation-delay:-${(k*per*1.5).toFixed(1)}s`;
+  return `<button class="cl-c" data-id="${t.id}"><span class="th vid"><span class="vf" style="background-image:url(${esc(D.sp)});background-size:100% ${n*100}%;animation:clipv ${dur}s steps(${n},jump-none) infinite,clipk ${per}s ease-out infinite;${dl}"></span><span class="vt">予告編</span><span class="vp"><i style="animation:clipp ${dur}s linear infinite;${dl}"></i></span></span><b>${esc(t.name)}</b><small>${esc(gName(t))} ・ 予告編</small></button>`}).join('');
 }
 function renderSearchHome(){
- const pool = TITLES.filter(inSet), sug = shuffle(pool,rng(9000+T.set*17)).slice(0,10);
+ const pool = POOL.length?POOL:TITLES.filter(inSet), sug = shuffle(pool,rng(9000+T.set*17)).slice(0,10);
  $('#searchBody').innerHTML = `<div class="sec"><h3>ジャンルから探す</h3><div class="gg">${G.map(g=>`<button class="gb" data-genre="${g.id}"><span class="gi">${g.id===MGENRE?horrorIcon():GI[g.id]}</span>${g.name}</button>`).join('')}</div></div>
  <div class="sec" data-src="search_suggest"><h3>おすすめの作品</h3>${sug.map(t=>`<button class="sl" data-id="${t.id}"><span class="th">${art(t,true)}</span><b>${esc(t.name)}</b><span class="pl">${I.play}</span></button>`).join('')}</div>`;
 }
 function runQuery(q){
  const k=kata(q); $('#qx').style.display=q?'grid':'none';
  if(!k){renderSearchHome();return}
- const pool=TITLES.filter(inSet);
- const hit=pool.filter(t=>{const g=GM[t.g];return kata(t.name).includes(k)||[g.name,...g.al].some(a=>{const ka=kata(a);return ka.includes(k)||k.includes(ka)})});
- $('#searchBody').innerHTML = `<div class="sec"><h3>「${esc(q)}」の検索結果</h3></div>`+(hit.length?`<div class="grid3" data-src="search_text">${hit.map(t=>pc(t)).join('')}</div>`:`<p class="empty">見つかりませんでした。ほかの言葉で探してみてください。</p>`);
+ const gq=G.filter(g=>[g.name,...g.al].some(a=>{const ka=kata(a);return ka.includes(k)||k.includes(ka)}));
+ let hit=POOL.filter(t=>kata(t.name).includes(k)||gq.some(g=>inGenre(t,g)));
+ if(!hit.length){const pool=TITLES.filter(inSet);hit=pool.filter(t=>{const g=GM[t.g];return kata(t.name).includes(k)||[g.name,...g.al].some(a=>{const ka=kata(a);return ka.includes(k)||k.includes(ka)})})}
+ const land=hit.length&&hit.every(t=>t.shot);
+ $('#searchBody').innerHTML = `<div class="sec"><h3>「${esc(q)}」の検索結果</h3></div>`+(hit.length?`<div class="grid3${land?' g2':''}" data-src="search_text">${hit.map(t=>pc(t)).join('')}</div>`:`<p class="empty">見つかりませんでした。ほかの言葉で探してみてください。</p>`);
 }
 function openGenre(id){
- const g=GM[id], items=TITLES.filter(t=>inSet(t)&&t.g===id);
+ const g=GM[id]; let items=POOL.filter(t=>inGenre(t,g)); const land=items.length>0; if(!land) items=TITLES.filter(t=>inSet(t)&&t.g===id);
+ $('#ggrid').classList.toggle('g2',land);
  $('#gtitle').textContent=g.name; $('#ggrid').dataset.src='genre:'+id;
  $('#ggrid').innerHTML=items.map(t=>pc(t)).join(''); show('genre'); $('#s-genre').scrollTop=0;
 }
@@ -879,7 +906,7 @@ async function loadShot(){
   SHOT=S2;
  }catch(e){}
 }
-buildTabs(); openXP(); initCaps().then(flushNotion); window.addEventListener('online',flushNotion); setInterval(flushNotion,30000); loadCatalog().then(loadShot).then(loadRich).then(loadDetail);
+buildTabs(); openXP(); initCaps().then(flushNotion); window.addEventListener('online',flushNotion); setInterval(flushNotion,30000); loadCatalog().then(loadShot).then(loadRich).then(loadDetail).then(buildPool);
 }
 </script>
 </body>
