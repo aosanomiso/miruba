@@ -288,7 +288,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* GitHub Pages など claude.ai の外で開いたとき（=単独版）。ログは Apps Script に送る */
 const STANDALONE = !/claude|anthropic/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwWKTbdT45aqdISUv0i-OuXtjXh1TGSLFzjYEFOOmyzt4SLlHdecv_Q43BgVayQGi9z/exec';
-const APPV = '12/21-1'; /* 画面に出す版番号。公開し直すたびに変える */
+const APPV = '12/23-1'; /* 画面に出す版番号。公開し直すたびに変える */
 const LSP = 'ottproto.v1.'+(STANDALONE?VARIANT+'.':'');
 const LS = {get(k,d){try{const v=localStorage.getItem(LSP+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(LSP+k,JSON.stringify(v));return true}catch(e){return false}}};
 const rng = seed => {let a=seed>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -662,21 +662,25 @@ function notionPage(r){
 }
 let MCP=null;
 let SENDING=false;
+/* 送信待ちから、送り終えた1件だけを外す。送信中に次の回が終わって増えた分を消さないよう、保存してある最新のリストを読み直す */
+const qDone=key=>{const q=LS.get('notionQ',[]).filter(k=>k!==key);LS.set('notionQ',q);return q};
+/* 端末に残っているのに送信待ちから漏れた記録を、送信待ちに戻す（受け取り側は同じ key を二重に書かない） */
+function requeueUnsent(){const q=LS.get('notionQ',[]),add=TRIALS.filter(t=>t.key&&!t._cloud&&!q.includes(t.key)).map(t=>t.key);if(add.length)LS.set('notionQ',q.concat(add))}
 /* 選択画面・実験者メニューに送信の状態を出す（実験者が確認する用） */
 function sendStatus(){const n=$('#nq');if(!n||!STANDALONE)return;const q=LS.get('notionQ',[]).length;
  n.style.color=!GAS_URL||q?'#ffcf8a':'#8ef0b0';
  n.textContent=!GAS_URL?`⚠ 記録の送信先が未設定です（この端末にだけ保存：未送信${q}件）`:q?`記録：未送信 ${q}件（通信できるときに自動で再送）`:'記録：すべて送信済み'}
 async function flushRemote(){
  if(!GAS_URL){sendStatus();return}
- if(SENDING) return; SENDING=true;
+ if(SENDING) return; SENDING=true; requeueUnsent();
  let q=LS.get('notionQ',[]);
  while(q.length){
   const key=q[0], r=TRIALS.find(t=>t.key===key);
-  if(!r){q.shift();LS.set('notionQ',q);continue}
+  if(!r){q=qDone(key);continue}
   try{
    const res=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({rec:r,cols:COLS,page:notionPage(r)})});
    const j=await res.json(); if(!j.ok) throw new Error(j.error||'ng');
-   r._cloud=true; LS.set('trials',TRIALS); q.shift(); LS.set('notionQ',q);
+   r._cloud=true; LS.set('trials',TRIALS); q=qDone(key);
   }catch(e){ console.warn('send',e); break; }
  }
  SENDING=false;
@@ -690,8 +694,8 @@ async function flushNotion(){
  let q=LS.get('notionQ',[]);
  while(q.length){
   const key=q[0], r=TRIALS.find(t=>t.key===key);
-  if(!r){q.shift();LS.set('notionQ',q);continue}
-  try{ await MCP.callTool('Notion','notion-create-pages',{parent:{data_source_id:NOTION_DS},pages:[notionPage(r)]}); q.shift(); LS.set('notionQ',q); }
+  if(!r){q=qDone(key);continue}
+  try{ await MCP.callTool('Notion','notion-create-pages',{parent:{data_source_id:NOTION_DS},pages:[notionPage(r)]}); q=qDone(key); }
   catch(e){ console.warn('notion',e&&e.code||e); break; }
  }
  const n=$('#nq'); if(n) n.textContent=q.length?`Notion未送信：${q.length}件`:'Notion：すべて送信済み';
